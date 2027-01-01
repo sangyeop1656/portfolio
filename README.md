@@ -38,6 +38,7 @@ AI 응용·소프트웨어 개발 포트폴리오
 - **성과**: ROC-AUC **0.9988** · AP **0.971** · Precision **0.9479** · Recall **0.9101** · F1-score **0.9286**
 
 ![TCN 기반 스마트 바이오 공정 이상 탐지 포스터](./bio-tcn-poster.png)
+
 ---
 
 ## 03. GROUND-LSTM — 설비 센서 시계열 이상 전조 예측 프로토타입
@@ -59,12 +60,13 @@ AI 응용·소프트웨어 개발 포트폴리오
 *(※ 오프라인 가상 시계열 기반 프로토타입 결과이며, 실제 낙뢰 확률이나 현장 성능으로 해석할 수 없음을 명시)*
 
 ### 데모 리플레이 결과 (가상 시나리오 3종 비교)
-![GROUND-LSTM 데모 리플레이 결과](https://raw.githubusercontent.com/sangyeop1656/GROUND-LSTM/main/artifacts_week5_demo/week5_demo_replay.png)
+![GROUND-LSTM 데모 리플레이 결과](./ground-lstm-demo.png)
 
 - **위 (`all stable`)**: 정상 구간 내내 임계값(0.65) 아래(약 0.06)를 유지해 오경보 없음
 - **중간 (`ground rise then h`)**: 실제 L→H 전환(100초, 파란 선) **약 15초 전(85초경)**부터 사전 알람 감지 *(빈 구간은 사건 진행 중으로 예측 평가 제외)*
 - **아래 (`transient sensor spike no h`)**: 순간 센서 튐(약 115초)에도 점수 약 0.60에서 멈춰 임계값(0.65) 미만 유지 → **노이즈 오경보 방지**
 
+---
 
 ## 04. Fillow — AI 구매주기 안내 웹 서비스 (직접 배포)
 - **배포 데모**: https://fillow-ai.vercel.app *(로그인 없이 '샘플 기록으로 체험' 가능)*
@@ -72,18 +74,22 @@ AI 응용·소프트웨어 개발 포트폴리오
 - **기술 스택**: React, Vite, FastAPI, Gemini API
 - **핵심 설계**: 구매주기 계산은 규칙 기반으로 처리하고 LLM(Gemini)은 설명 생성으로 분리해, API 오류 시에도 로컬 폴백으로 서비스가 끊기지 않게 구성했습니다.
 
-![Fillow 메인 화면](./fillow-home.png)
+![Fillow 메인 화면](./fillow-ai-home-2027-01-01-150742-2.png)
 
 ---
 
 ## 05. LESS — AI 기반 스킨케어 웰니스 서비스 (해커톤)
-- **활동**: 멋쟁이사자처럼 대학 14기 · ANIMAL LEAGUE 해커톤 (2026.07.23 ~ 08.25)
+- **활동**: 멋쟁이사자처럼 대학 14기 · AAC · Wellness House 웰니스 해커톤 (2026.08)
 - **저장소**: [Backend (LESS_BN)](https://github.com/WELL-LESS/LESS_BN) · [Frontend (LESS_FN)](https://github.com/WELL-LESS/LESS_FN)
-- **기술 스택**: Python, FastAPI, OpenAI API, Supabase, Flutter, OpenAPI v1, pytest
-- **역할**: 서비스 기획 · 도메인 분석 · AI 평가 기준 설계
-- **핵심 내용**: 화장품을 추가 추천하는 대신 불필요한 사용을 줄이는 **REMOVE 중심** 콘셉트를 기획하고, 중복 성분·피부 지표 기반의 명시적 감점 규칙과 OpenAPI v1 기반 루틴 분석 흐름을 설계했습니다.
+- **기술 스택**: Python, FastAPI, OpenAI API(`gpt-4.1-mini`, Vision · Web Search), JSON, Supabase, Flutter, OpenAPI v1
+- **역할**: **AI 평가 기준 설계 · 4단계 프롬프트 파이프라인 설계 · OpenAI API 연동**
+- **핵심 구현**
+  - 피부과학 연구 및 다축 분류 체계를 참고해 **6개 피부 지표 → 자체 3축(O/C/D · S/R · P/N) 12유형 피부 프로필** 설계 *(※ 임상 검증 모델이 아닌 해커톤용 자체 규칙)*
+  - **6개 대표 성분군** 기준, 기본 100점에서 필요 성분 부족(최대 −40)·낮은 관련성(최대 −15)·제품 간 중복(루틴 최대 −20)을 차감하는 **설명 가능한 감점형 평가 알고리즘**(`LESS_SIX_INGREDIENTS_1.0 / 1.1`) 설계
+  - **4단계 LLM 파이프라인** 분리: Prompt 1(피부 프로필 분류) → Prompt 2(제품 사진 식별·웹 검색 전성분·개별 평가) → Prompt 3(전체 루틴·제거 후보) → Prompt 4(대체 제품 검색·전후 점수 비교)
+  - 전성분 미확보·인식 실패 시 추측 금지 및 **`insufficient_data`** / **`VERIFY_FIRST`** 반환으로 할루시네이션 차단
 
-<img src="https://raw.githubusercontent.com/WELL-LESS/LESS_FN/main/design-qa-ai-routine-latest.png" alt="LESS AI 루틴 분석 화면" width="280" />
+<img src="./less-ai-routine.png" alt="LESS AI 루틴 분석 화면" width="280" />
 
 ---
 
