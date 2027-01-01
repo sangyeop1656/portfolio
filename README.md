@@ -38,3 +38,29 @@ AI 응용·소프트웨어 개발 포트폴리오
 - **성과**: ROC-AUC **0.9988** · AP **0.971** · Precision **0.9479** · Recall **0.9101** · F1-score **0.9286**
 
 ![TCN 기반 스마트 바이오 공정 이상 탐지 포스터](./bio-tcn-poster.png)
+---
+
+## 03. GROUND-LSTM — 설비 센서 시계열 이상 전조 예측 프로토타입
+- **저장소**: https://github.com/sangyeop1656/GROUND-LSTM
+- **기술 스택**: Python, PyTorch (LSTM), scikit-learn, pytest
+- **과제**: 최근 완료된 60초 시계열 데이터를 입력으로 받아, **다음 10초 내 이상 기준 초과 / `lightning_state` L→H 전환**을 분류하는 오프라인 프로토타입
+- **설계 원칙 (신뢰성·누출 방지)**
+  - 기업 제공 조건(`company_provided`)과 임시 실험 가정(`experimental_assumptions`)을 설정 파일로 분리
+  - `scenario_id` 기준 train/val/test(70/15/15) 분리, **train 전용 scaler fit**, 미래 보간·backward fill 금지, 상수 특징 자동 제거
+  - 후보 모델 4종(`compact_16x1`, `extended_24x1`, `wider_32x1`, `stacked_32x2`) 및 임계값은 **validation 지표만으로 선정** (test·hard_test는 보고용)
+
+### 선정 모델 성능 (`compact_16x1` · 임계값 0.65 · 가상 시계열 데이터)
+| 데이터 분할 | Precision | Recall | F1 | PR-AUC |
+| --- | --- | --- | --- | --- |
+| Validation | 0.605 | 0.650 | **0.627** | 0.477 |
+| Test | 0.628 | 0.675 | **0.651** | 0.551 |
+| Hard Test (범위 외 노이즈·변화율) | 0.727 | 0.600 | **0.658** | **0.751** |
+
+*(※ 오프라인 가상 시계열 기반 프로토타입 결과이며, 실제 낙뢰 확률이나 현장 성능으로 해석할 수 없음을 명시)*
+
+### 데모 리플레이 결과 (가상 시나리오 3종 비교)
+![GROUND-LSTM 데모 리플레이 결과](https://raw.githubusercontent.com/sangyeop1656/GROUND-LSTM/main/artifacts_week5_demo/week5_demo_replay.png)
+
+- **위 (`all stable`)**: 정상 구간 내내 임계값(0.65) 아래(약 0.06)를 유지해 오경보 없음
+- **중간 (`ground rise then h`)**: 실제 L→H 전환(100초, 파란 선) **약 15초 전(85초경)**부터 사전 알람 감지 *(빈 구간은 사건 진행 중으로 예측 평가 제외)*
+- **아래 (`transient sensor spike no h`)**: 순간 센서 튐(약 115초)에도 점수 약 0.60에서 멈춰 임계값(0.65) 미만 유지 → **노이즈 오경보 방지**
