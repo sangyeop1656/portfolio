@@ -64,3 +64,33 @@ AI 응용·소프트웨어 개발 포트폴리오
 - **위 (`all stable`)**: 정상 구간 내내 임계값(0.65) 아래(약 0.06)를 유지해 오경보 없음
 - **중간 (`ground rise then h`)**: 실제 L→H 전환(100초, 파란 선) **약 15초 전(85초경)**부터 사전 알람 감지 *(빈 구간은 사건 진행 중으로 예측 평가 제외)*
 - **아래 (`transient sensor spike no h`)**: 순간 센서 튐(약 115초)에도 점수 약 0.60에서 멈춰 임계값(0.65) 미만 유지 → **노이즈 오경보 방지**
+
+
+## 04. Fillow — AI 구매주기 안내 웹 서비스 (직접 배포)
+- **배포 데모**: https://fillow-ai.vercel.app *(로그인 없이 '샘플 기록으로 체험' 가능)*
+- **저장소**: https://github.com/sangyeop1656/fillow-ai
+- **기술 스택**: React, Vite, FastAPI, Gemini API
+- **핵심 설계**: 구매주기 계산은 규칙 기반으로 처리하고 LLM(Gemini)은 설명 생성으로 분리해, API 오류 시에도 로컬 폴백으로 서비스가 끊기지 않게 구성했습니다.
+
+![Fillow 메인 화면](./fillow-home.png)
+
+---
+
+## 05. LESS — AI 기반 스킨케어 웰니스 서비스 (해커톤)
+- **활동**: 멋쟁이사자처럼 대학 14기 · ANIMAL LEAGUE 해커톤 (2026.07.23 ~ 08.25)
+- **저장소**: [Backend (LESS_BN)](https://github.com/WELL-LESS/LESS_BN) · [Frontend (LESS_FN)](https://github.com/WELL-LESS/LESS_FN)
+- **기술 스택**: Python, FastAPI, OpenAI API, Supabase, Flutter, OpenAPI v1, pytest
+- **역할**: 서비스 기획 · 도메인 분석 · AI 평가 기준 설계
+- **핵심 내용**: 화장품을 추가 추천하는 대신 불필요한 사용을 줄이는 **REMOVE 중심** 콘셉트를 기획하고, 중복 성분·피부 지표 기반의 명시적 감점 규칙과 OpenAPI v1 기반 루틴 분석 흐름을 설계했습니다.
+
+<img src="https://raw.githubusercontent.com/WELL-LESS/LESS_FN/main/design-qa-ai-routine-latest.png" alt="LESS AI 루틴 분석 화면" width="280" />
+
+---
+
+## 수상 경력 및 학술 실적
+| 일자 | 구분 | 내역 | 주관 |
+| --- | --- | --- | --- |
+| 2026.11 | 동상 | 캡스톤 디자인 (HATCH · 팀장) | 청주대학교 |
+| 2026.08 | 특별상 | CJUPC 2026 코드트리 경진대회 | 청주대학교 SW중심대학사업단 |
+| 2026.05 | 공동저자 | 한국정보처리학회 학술대회 논문 게재 | 한국정보처리학회 |
+| 2026 | 장려상 | AI 멘토링 경진대회 | 한국교통대학교 |
